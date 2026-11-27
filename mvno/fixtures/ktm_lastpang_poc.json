@@ -1,0 +1,134 @@
+{
+  "carrier": "KT엠모바일",
+  "channel": "다이렉트몰(자사몰) 셀프개통",
+  "event_name": "[라스트팡] 1만원대 요금제 6개월간 매월 4.5만원 혜택!",
+  "event_code": "라스트팡",
+  "source_url": "https://www.ktmmobile.com/event/eventDetail.do?ntcartSeq=1764",
+  "period": {
+    "start": "2026-11-27",
+    "end": "2026-11-30"
+  },
+  "collected_at": "2026-11-27",
+  "extraction_method": "HTML 텍스트(웹접근성 텍스트) — OCR 불필요",
+  "conditions": [
+    "셀프개통만 대상 (상담사 개통·단말 개통 제외)",
+    "M코드/친구초대 등 타 가입 프로모션과 중복 불가",
+    "사은품 지급 전 요금제 변경·해지·정지·명의변경 시 제외",
+    "바로배송유심/편의점 바로유심으로 가입해야 유심 혜택 2만원",
+    "모요 경유 신청 후 다이렉트몰 개통 시 다이렉트몰 기준 혜택"
+  ],
+  "payout_schedule": [
+    {
+      "month": "2027-01",
+      "event_code": 40000,
+      "usim": 0
+    },
+    {
+      "month": "2027-02",
+      "event_code": 40000,
+      "usim": 0
+    },
+    {
+      "month": "2027-03",
+      "event_code": 40000,
+      "usim": 10000
+    },
+    {
+      "month": "2027-04",
+      "event_code": 40000,
+      "usim": 0
+    },
+    {
+      "month": "2027-05",
+      "event_code": 40000,
+      "usim": 0
+    },
+    {
+      "month": "2027-06",
+      "event_code": 40000,
+      "usim": 10000
+    }
+  ],
+  "plans": [
+    {
+      "name": "5G 통화 맘껏 30GB",
+      "fee": 17400,
+      "monthly_point": 40000,
+      "months": 6,
+      "usim": 20000,
+      "gift_total": 260000,
+      "hold_months": 7,
+      "cost_total": 121800,
+      "net_benefit": 138200,
+      "effective_monthly": -19743,
+      "rank": 1
+    },
+    {
+      "name": "5G 데이터 충분 3GB/200분",
+      "fee": 5400,
+      "monthly_point": 25000,
+      "months": 6,
+      "usim": 20000,
+      "gift_total": 170000,
+      "hold_months": 7,
+      "cost_total": 37800,
+      "net_benefit": 132200,
+      "effective_monthly": -18886,
+      "rank": 2
+    },
+    {
+      "name": "5G 데이터 충분 20GB/200분",
+      "fee": 14400,
+      "monthly_point": 35000,
+      "months": 6,
+      "usim": 20000,
+      "gift_total": 230000,
+      "hold_months": 7,
+      "cost_total": 100800,
+      "net_benefit": 129200,
+      "effective_monthly": -18457,
+      "rank": 3
+    },
+    {
+      "name": "통화 맘껏 10GB",
+      "fee": 10400,
+      "monthly_point": 30000,
+      "months": 6,
+      "usim": 20000,
+      "gift_total": 200000,
+      "hold_months": 7,
+      "cost_total": 72800,
+      "net_benefit": 127200,
+      "effective_monthly": -18171,
+      "rank": 4
+    },
+    {
+      "name": "모두다 맘껏 안심 2.5GB+",
+      "fee": 6400,
+      "monthly_point": 25000,
+      "months": 6,
+      "usim": 20000,
+      "flag": "상단 배너는 '19만원', 하단 상세는 '최대 17만원' — 페이지 내부 불일치, 검수 필요",
+      "gift_total": 170000,
+      "hold_months": 7,
+      "cost_total": 44800,
+      "net_benefit": 125200,
+      "effective_monthly": -17886,
+      "rank": 5
+    },
+    {
+      "name": "모두다 맘껏 7GB+(PAY쿠폰 5000P)",
+      "fee": 18500,
+      "monthly_point": 35000,
+      "months": 6,
+      "usim": 20000,
+      "extra": "네이버페이 매월 5,000P (기간 미기재 → 계산 제외)",
+      "gift_total": 230000,
+      "hold_months": 7,
+      "cost_total": 129500,
+      "net_benefit": 100500,
+      "effective_monthly": -14357,
+      "rank": 6
+    }
+  ]
+}
