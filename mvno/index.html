@@ -12,17 +12,14 @@
 <meta property="og:image" content="https://hotlink.kr/og_image.png">
 <link rel="stylesheet" href="assets/style.css">
 </head>
-<body>
+<body data-page="home">
 <div class="shell">
-  <header class="top-bar" id="sec-home">
-    <div class="brand" id="brand"></div>
-  </header>
+  <header class="top-bar"><div class="brand" id="brand"></div></header>
 
-  <div id="empty" class="sec" hidden></div>
+  <div id="empty" class="sec empty-page" hidden></div>
 
   <div id="app" hidden>
     <div class="hscroll heroes" id="heroes"></div>
-
     <nav class="axis" id="axis" aria-label="요금제 축 바로가기"></nav>
 
     <div class="gap"></div>
@@ -31,10 +28,10 @@
     <div class="ad" data-slot="mid"></div>
 
     <div class="gap"></div>
-    <section class="sec" id="sec-cheap"></section>
+    <section class="sec" id="sec-unlim"></section>
 
     <div class="gap"></div>
-    <section class="sec" id="sec-unlim"></section>
+    <section class="sec" id="sec-cheap"></section>
 
     <div class="gap"></div>
     <section class="sec" id="sec-quiz">
@@ -44,28 +41,18 @@
     </section>
 
     <div class="gap"></div>
-    <section class="sec" id="sec-after"></section>
-
-    <div class="gap"></div>
-    <section class="sec" id="sec-guide"></section>
-
-    <div class="gap"></div>
     <section class="sec" id="sec-more">
       <div class="sec-head"><h2 id="moreTitle"></h2></div>
       <label class="chk"><input type="checkbox" id="only5g"> <span id="only5gLabel"></span></label>
       <div class="tbl-wrap"><table id="tbl"></table></div>
     </section>
 
-    <section class="sec" id="trust"></section>
-
     <div class="ad" data-slot="bottom"></div>
   </div>
 
   <footer class="muted small" id="disclaimer"></footer>
 </div>
-
-<nav class="tabbar" id="tabbar" aria-label="섹션 이동" hidden></nav>
-
+<nav class="tabbar" id="tabbar" aria-label="메뉴" hidden></nav>
 <script src="strings.ko.js"></script>
 <script src="assets/calc.js"></script>
 <script src="assets/app.js"></script>

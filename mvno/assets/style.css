@@ -12,6 +12,9 @@ a { color:inherit; }
 .top-bar { position:sticky; top:0; z-index:20; display:flex; align-items:center; justify-content:space-between; padding:12px 16px; background:#fff; border-bottom:1px solid var(--line); }
 .brand { font-weight:900; font-size:20px; letter-spacing:-.5px; }
 .brand b { display:inline-block; background:var(--accent); border-radius:7px; padding:0 6px; margin-right:6px; }
+.brand a { text-decoration:none; }
+.more { font-size:12px; font-weight:700; background:var(--bg); border-radius:999px; padding:6px 12px; text-decoration:none; white-space:nowrap; }
+.empty-page { min-height:50vh; }
 .chip { font-size:12px; color:var(--muted); background:var(--bg); border-radius:999px; padding:4px 10px; }
 
 /* 히어로 2장 (최저가 / 최대 혜택) */

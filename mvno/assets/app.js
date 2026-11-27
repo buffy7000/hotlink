@@ -3,6 +3,11 @@
   var BUCKETS = { xs: [0, 3], m: [5, 15], l: [20, 30] };
   var CHEAP_MAX = 10000;
   var UNLIM_MIN_KBPS = 1000; // 소진 후 1Mbps 이상만 '무제한'으로 본다 (400Kbps는 메신저 수준)
+  var HOME_PREVIEW = 3;      // 홈에서 목록별로 미리 보여줄 카드 수
+
+  // 모든 페이지가 이 스크립트를 쓴다. 스크립트 위치(/mvno/assets/)로 /mvno/ 루트를 알아낸다
+  var ROOT = new URL('../', document.currentScript.src).href;
+  var PAGE = document.body.getAttribute('data-page') || 'home';
 
   function $(id) { return document.getElementById(id); }
   function esc(v) {
@@ -14,6 +19,10 @@
   function signed(n) { return (n >= 0 ? '+' : '') + won(n); }
   function todayKST() {
     return new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Seoul' }).format(new Date());
+  }
+  function pageUrl(page) {
+    var t = S.tabs.filter(function (x) { return x.page === page; })[0];
+    return ROOT + (t ? t.path : '');
   }
   function ctaUrl(plan, pos) {
     var u = new URL(ev.source_url);
@@ -35,7 +44,20 @@
 
   function keepMonths() { return state.keep === 'all' ? null : Number(state.keep); }
 
-  /* ---------- 요금제 카드: 요금제 설명이 먼저, 사은품은 그 아래 ---------- */
+  /* ---------- 목록 정의: 랭킹 / 무제한 / 1만원 이하 ---------- */
+  var LISTS = {
+    rank: function (all) { return all; },
+    unlim: function (all) {
+      return all.filter(function (r) { return isUnlim(r.plan); })
+        .sort(function (a, b) { return kbps(b.plan.after_speed) - kbps(a.plan.after_speed) || a.plan.fee - b.plan.fee; });
+    },
+    cheap: function (all) {
+      return all.filter(function (r) { return r.plan.fee <= CHEAP_MAX; })
+        .sort(function (a, b) { return a.plan.fee - b.plan.fee || b.net - a.net; });
+    }
+  };
+
+  /* ---------- 요금제 카드 (6줄: 통신사·망 / 요금제명 / 데이터·통화·문자 / 월요금 / 구분선 / 사은품) ---------- */
   function planCard(r, pos, opt) {
     opt = opt || {};
     var p = r.plan;
@@ -46,74 +68,51 @@
       (p.extra ? ' · ' + S.excluded + ': ' + p.extra : '');
 
     return '<a class="plan' + (opt.highlight ? ' hl' : '') + '" rel="noopener" href="' + esc(ctaUrl(p, pos)) + '">' +
-      // 1열: 통신사 · 망 · 5G/LTE
       '<div class="c-top">' + (opt.rank ? '<span class="rk">' + opt.rank + '</span>' : '') +
         '<span class="c-carrier">' + [ev.carrier, ev.network, p.is_5g ? '5G' : 'LTE'].map(esc).join(sep) + '</span>' +
         (isUnlim(p) ? '<span class="t-unl">무제한</span>' : '') +
         (p.flag ? '<span class="t-warn">' + esc(S.review) + '</span>' : '') + '</div>' +
-      // 2열: 요금제명
       '<div class="c-name">' + esc(p.name) + '</div>' +
-      // 3열: 데이터 + 통화 + 문자
       '<div class="c-line">' + [dataTxt, S.voice + ' ' + S.showAmount(p.voice), S.sms + ' ' + S.showAmount(p.sms)]
         .map(function (t) { return '<b>' + esc(t) + '</b>'; }).join(sep) + '</div>' +
-      // 4열: 월 요금
       '<div class="c-price">' + esc(S.perMonth) + ' ' + p.fee.toLocaleString('ko-KR') + '원</div>' +
-      // 5열 구분선 + 6열 사은품 소개
       '<div class="c-foot"><b>🎁 ' + esc(S.giftHead(S.won10k(r.giftTotal))) + '</b><span>' + esc(giftDetail) + '</span></div>' +
       '</a>';
   }
 
-  /* ---------- 히어로 2장 + 두 축 바로가기 ---------- */
+  // 목록 섹션. limit이 있으면 그만큼만 보여주고 '전체보기'로 해당 페이지에 연결
+  function renderList(el, key, all, limit) {
+    var meta = S.lists[key];
+    var rows = LISTS[key](all);
+    var shown = limit ? rows.slice(0, limit) : rows;
+    var more = limit ? '<a class="more" href="' + esc(pageUrl(key)) + '">' + esc(S.seeAll) + '</a>' : '';
+    var head = '<div class="sec-head"><h2>' + esc(meta.t) + '</h2>' + more + '</div><p class="sub">' + esc(meta.sub) + '</p>';
+    if (!rows.length) { el.innerHTML = head + '<p class="empty">' + esc(S.emptyAxis) + '</p>'; return; }
+    el.innerHTML = head + '<div class="plist">' + shown.map(function (r, i) {
+      return planCard(r, key, { rank: key === 'rank' ? i + 1 : 0 });
+    }).join('') + '</div>';
+  }
+
+  /* ---------- 홈: 히어로 2장 + 두 축 바로가기 ---------- */
   function renderTop(all) {
     var cheapest = all.slice().sort(function (a, b) { return a.plan.fee - b.plan.fee; })[0];
     var biggest = all.slice().sort(function (a, b) { return b.giftTotal - a.giftTotal; })[0];
     var slides = [
-      { d: S.heroCheap(cheapest.plan.fee), href: '#sec-cheap', cls: 'h-cheap' },
-      { d: S.heroGift(S.won10k(biggest.giftTotal)), href: '#sec-rank', cls: 'h-gift' }
+      { d: S.heroCheap(cheapest.plan.fee), page: 'cheap', cls: 'h-cheap' },
+      { d: S.heroGift(S.won10k(biggest.giftTotal)), page: 'rank', cls: 'h-gift' }
     ];
     $('heroes').innerHTML = slides.map(function (x) {
-      return '<a class="hero ' + x.cls + '" href="' + x.href + '"><span class="kick">' + esc(x.d.kick) + '</span>' +
+      return '<a class="hero ' + x.cls + '" href="' + esc(pageUrl(x.page)) + '"><span class="kick">' + esc(x.d.kick) + '</span>' +
         '<div class="t">' + esc(x.d.t) + '</div><div class="s">' + esc(x.d.s) + '</div>' +
         '<span class="go">' + esc(S.heroGo) + ' ›</span></a>';
     }).join('');
-
-    var counts = [cheapList(all).length, unlimList(all).length];
-    $('axis').innerHTML = S.axis.map(function (a, i) {
-      return '<a href="' + a.href + '"><i>' + a.i + '</i><b>' + esc(a.t) + '</b><span>' + esc(a.s) + ' · ' + counts[i] + '개</span></a>';
+    $('axis').innerHTML = S.axis.map(function (a) {
+      return '<a href="' + esc(pageUrl(a.page)) + '"><i>' + a.i + '</i><b>' + esc(a.t) + '</b><span>' +
+        esc(a.s) + ' · ' + LISTS[a.page](all).length + '개</span></a>';
     }).join('');
   }
 
-  function cheapList(all) {
-    return all.filter(function (r) { return r.plan.fee <= CHEAP_MAX; })
-      .sort(function (a, b) { return a.plan.fee - b.plan.fee || b.net - a.net; });
-  }
-  function unlimList(all) {
-    return all.filter(function (r) { return isUnlim(r.plan); })
-      .sort(function (a, b) { return kbps(b.plan.after_speed) - kbps(a.plan.after_speed) || a.plan.fee - b.plan.fee; });
-  }
-
-  /* ---------- 섹션(랭킹 · 가성비 · 무제한) ---------- */
-  function renderSection(id, title, sub, rows, limit, ranked) {
-    var el = $(id);
-    var head = '<div class="sec-head"><h2>' + esc(title) + '</h2></div><p class="sub">' + esc(sub) + '</p>';
-    if (!rows.length) { el.innerHTML = head + '<p class="empty">' + esc(S.emptyAxis) + '</p>'; return; }
-    var cards = rows.map(function (r, i) {
-      return '<div class="pwrap' + (limit && i >= limit ? ' more-item' : '') + '">' +
-        planCard(r, id.replace('sec-', ''), { rank: ranked ? i + 1 : 0 }) + '</div>';
-    }).join('');
-    var toggle = limit && rows.length > limit
-      ? '<button type="button" class="more-btn" aria-expanded="false">' + esc(S.showAll(rows.length)) + '</button>' : '';
-    el.innerHTML = head + '<div class="plist collapsed">' + cards + '</div>' + toggle;
-    var btn = el.querySelector('.more-btn');
-    if (btn) btn.addEventListener('click', function () {
-      var list = el.querySelector('.plist');
-      var open = list.classList.toggle('collapsed') === false;
-      btn.setAttribute('aria-expanded', open);
-      btn.textContent = open ? S.showLess : S.showAll(rows.length);
-    });
-  }
-
-  /* ---------- 맞춤 추천 ---------- */
+  /* ---------- 홈: 맞춤 추천 ---------- */
   function chips(name, opts) {
     return opts.map(function (o) {
       return '<label><input type="radio" name="' + name + '" value="' + esc(o.v) + '"' +
@@ -171,29 +170,7 @@
     $('result').innerHTML = html;
   }
 
-  /* ---------- 일정 · 체크리스트 · 표 · 출처 ---------- */
-  function renderAfter() {
-    var last = C.payouts(ev.plans[0], ev).reduce(function (m, p) { return Math.max(m, p.idx); }, 0);
-    $('sec-after').innerHTML = '<div class="sec-head"><h2>' + esc(S.afterTitle) + '</h2></div>' +
-      '<div class="warnbox">⚠️ ' + esc(S.afterWarn) + '</div>' +
-      '<p>' + esc(S.afterHold(last)) + '</p>' +
-      '<ul class="tl">' + ev.payout_schedule.map(function (s) {
-        var parts = [];
-        if (s.event_code) parts.push('이벤트 포인트 ' + won(s.event_code) + '~');
-        if (s.usim) parts.push('유심 혜택 ' + won(s.usim));
-        return '<li><b>' + esc(s.month) + '</b> · ' + esc(parts.join(' + ')) + '</li>';
-      }).join('') + '</ul>' +
-      '<p class="muted small">요금제별 금액은 다를 수 있어요. 위는 이벤트 포인트 최대 기준이에요.</p>';
-  }
-
-  function renderGuide() {
-    $('sec-guide').innerHTML = '<div class="sec-head"><h2>' + esc(S.guideTitle) + '</h2></div>' +
-      '<p class="sub">' + esc(S.guideSub) + '</p><ul class="check">' +
-      ev.conditions.map(function (c) {
-        return '<li><label><input type="checkbox"><span>' + esc(c) + '</span></label></li>';
-      }).join('') + '</ul>';
-  }
-
+  /* ---------- 홈: 전체 표 ---------- */
   function renderTable() {
     var rows = C.rank(ev, keepMonths()).filter(function (r) { return !state.only5g || r.plan.is_5g; });
     var th = S.th;
@@ -205,66 +182,64 @@
       }).join('') + '</tbody>';
   }
 
-  function renderTrust() {
-    $('trust').innerHTML = '<div class="sec-head"><h2>' + esc(S.trustShort) + '</h2></div>' +
-      '<p>' + esc(S.checkedAt(ev.collected_at)) + ' · ' + esc(ev.event_name) + ' (' + esc(ev.period.start) + ' ~ ' + esc(ev.period.end) + ')</p>' +
-      '<a class="btn ghost" rel="noopener" href="' + esc(ev.source_url) + '">' + esc(S.source) + '</a>' +
-      '<details><summary>' + esc(S.trustTitle) + '</summary><ul class="list">' +
-      S.basis.map(function (b) { return '<li>' + esc(b) + '</li>'; }).join('') + '</ul></details>';
-  }
-
-  /* ---------- 하단 탭바 ---------- */
-  function initTabbar() {
+  /* ---------- 공통: 상단 바 · 하단 탭바 · 문구 ---------- */
+  function renderChrome() {
+    $('brand').innerHTML = '<a href="' + esc(ROOT) + '"><b>H</b>' + esc(S.brand) + '</a>';
+    $('disclaimer').textContent = S.disclaimer;
     var nav = $('tabbar');
     nav.innerHTML = S.tabs.map(function (t) {
-      return '<a href="#' + t.id + '" data-id="' + t.id + '"><i>' + t.i + '</i>' + esc(t.t) + '</a>';
+      return '<a href="' + esc(ROOT + t.path) + '"' + (t.page === PAGE ? ' class="on" aria-current="page"' : '') +
+        '><i>' + t.i + '</i>' + esc(t.t) + '</a>';
     }).join('');
     nav.hidden = false;
-    function mark(id) {
-      [].forEach.call(nav.querySelectorAll('a'), function (a) { a.classList.toggle('on', a.dataset.id === id); });
-    }
-    mark(S.tabs[0].id);
-    if (!('IntersectionObserver' in window)) return;
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) mark(e.target.id); });
-    }, { rootMargin: '-30% 0px -65% 0px' });
-    S.tabs.forEach(function (t) { var el = $(t.id); if (el) io.observe(el); });
   }
+
+  function showEmpty() {
+    $('empty').hidden = false;
+    $('empty').textContent = S.noEvent;
+  }
+
+  /* ---------- 페이지별 렌더 ---------- */
+  var PAGES = {
+    home: function (all) {
+      renderTop(all);
+      renderList($('sec-rank'), 'rank', all, HOME_PREVIEW);
+      renderList($('sec-unlim'), 'unlim', all, HOME_PREVIEW);
+      renderList($('sec-cheap'), 'cheap', all, HOME_PREVIEW);
+      renderQuiz(); renderResult(); renderTable();
+      $('moreTitle').textContent = S.moreTitle;
+      $('only5gLabel').textContent = S.fiveGOnly;
+      $('quiz').addEventListener('change', function (e) {
+        if (e.target.name) { state[e.target.name] = e.target.value; renderResult(); renderTable(); }
+      });
+      $('only5g').addEventListener('change', function (e) { state.only5g = e.target.checked; renderTable(); });
+    },
+    rank: function (all) { renderList($('list'), 'rank', all); },
+    unlim: function (all) { renderList($('list'), 'unlim', all); },
+    cheap: function (all) { renderList($('list'), 'cheap', all); }
+  };
 
   function init(json) {
     today = todayKST();
-    $('brand').innerHTML = '<b>H</b>' + esc(S.brand);
-    $('disclaimer').textContent = S.disclaimer;
     var live = (json.events || []).filter(function (e) {
       return e.review && e.review.status === 'approved' && !C.isEnded(e, today);
     });
-    if (!live.length) {
-      $('empty').hidden = false;
-      $('empty').textContent = S.noEvent;
-      return;
-    }
+    if (!live.length) { showEmpty(); return; }
     ev = live[0];
-    $('moreTitle').textContent = S.moreTitle;
-    $('only5gLabel').textContent = S.fiveGOnly;
     $('app').hidden = false;
-
-    var all = C.rank(ev, null);
-    renderTop(all);
-    renderSection('sec-rank', S.rankTitle, S.rankSub, all, 3, true);
-    renderSection('sec-cheap', S.cheapTitle, S.cheapSub, cheapList(all), 0, false);
-    renderSection('sec-unlim', S.unlimTitle, S.unlimSub, unlimList(all), 0, false);
-    renderQuiz(); renderResult();
-    renderAfter(); renderGuide(); renderTable(); renderTrust();
-    initTabbar();
-
-    $('quiz').addEventListener('change', function (e) {
-      if (e.target.name) { state[e.target.name] = e.target.value; renderResult(); renderTable(); }
-    });
-    $('only5g').addEventListener('change', function (e) { state.only5g = e.target.checked; renderTable(); });
+    PAGES[PAGE](C.rank(ev, null));
   }
 
-  fetch('data/events.json', { cache: 'no-cache' })
+  renderChrome();
+
+  if (PAGE === 'my') {
+    $('my').innerHTML = '<div class="sec-head"><h2>' + esc(S.myTitle) + '</h2></div>' +
+      '<div class="empty"><b>' + esc(S.mySoon) + '</b><br>' + esc(S.mySoonSub) + '</div>';
+    return;
+  }
+
+  fetch(ROOT + 'data/events.json', { cache: 'no-cache' })
     .then(function (r) { return r.json(); })
     .then(init)
-    .catch(function () { $('empty').hidden = false; $('empty').textContent = S.noEvent; });
+    .catch(showEmpty);
 })();
