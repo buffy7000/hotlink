@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KT엠모바일 이벤트 사은품 실제 이득 계산 | 이번 회차 추천</title>
-<meta name="description" content="알뜰폰 갈아타기, 1분 안에 어디로 갈지 정하고 혜택은 하나도 놓치지 않게. KT엠모바일 이벤트 사은품을 현금 가치로 환산해 실제 이득을 계산해 드려요.">
+<meta name="description" content="알뜰폰 갈아타기, 1분 안에 어디로 갈지 정하고 혜택은 하나도 놓치지 않게. 1만원 이하 가성비 요금제와 데이터 무제한 요금제를 사은품까지 반영해 비교해 드려요.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="KT엠모바일 이벤트 사은품 실제 이득 계산 | 이번 회차 추천">
-<meta property="og:description" content="사은품을 현금으로 환산한 7개월 실제 손익, 3가지 질문으로 1분 만에 정해드려요.">
+<meta property="og:description" content="1만원 이하 가성비, 데이터 무제한. 요금제와 사은품을 한 번에 비교해요.">
 <meta property="og:url" content="https://hotlink.kr/mvno/">
 <meta property="og:image" content="https://hotlink.kr/og_image.png">
 <link rel="stylesheet" href="assets/style.css">
@@ -19,48 +19,38 @@
     <span class="chip" id="checked"></span>
   </header>
 
-  <div id="empty" class="card" hidden></div>
+  <div id="empty" class="sec" hidden></div>
 
   <div id="app" hidden>
-    <a class="ticker" id="ticker" href="#sec-chart" aria-live="off"></a>
+    <div class="hscroll heroes" id="heroes"></div>
 
-    <section class="hero" id="hero"></section>
-
-    <section class="sec">
-      <div class="sec-head"><h2 id="circleTitle"></h2><a class="more" href="#sec-more" id="circleAll"></a></div>
-      <div class="hscroll circles" id="circles"></div>
-    </section>
+    <nav class="axis" id="axis" aria-label="요금제 축 바로가기"></nav>
 
     <div class="gap"></div>
+    <section class="sec" id="sec-rank"></section>
 
+    <div class="ad" data-slot="mid"></div>
+
+    <div class="gap"></div>
+    <section class="sec" id="sec-cheap"></section>
+
+    <div class="gap"></div>
+    <section class="sec" id="sec-unlim"></section>
+
+    <div class="gap"></div>
     <section class="sec" id="sec-quiz">
       <div class="sec-head"><h2 id="quizTitle"></h2></div>
       <form id="quiz" class="quiz" aria-label="맞춤 추천 질문"></form>
       <div id="result" aria-live="polite"></div>
     </section>
 
-    <div class="ad" data-slot="mid"></div>
-
-    <div id="carousels"></div>
-
     <div class="gap"></div>
-
-    <section class="sec" id="sec-chart">
-      <div class="sec-head"><h2 id="chartTitle"></h2></div>
-      <p class="sub" id="chartSub"></p>
-      <ol class="chart" id="chart"></ol>
-    </section>
-
-    <div class="gap"></div>
-
     <section class="sec" id="sec-after"></section>
 
     <div class="gap"></div>
-
     <section class="sec" id="sec-guide"></section>
 
     <div class="gap"></div>
-
     <section class="sec" id="sec-more">
       <div class="sec-head"><h2 id="moreTitle"></h2></div>
       <label class="chk"><input type="checkbox" id="only5g"> <span id="only5gLabel"></span></label>
