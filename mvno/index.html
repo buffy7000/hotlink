@@ -13,35 +13,70 @@
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-<main class="wrap">
-  <header>
-    <h1 id="headline"></h1>
-    <p class="muted" id="checked"></p>
+<div class="shell">
+  <header class="top-bar" id="sec-home">
+    <div class="brand" id="brand"></div>
+    <span class="chip" id="checked"></span>
   </header>
 
   <div id="empty" class="card" hidden></div>
 
-  <section id="app" hidden>
-    <form id="quiz" class="card" aria-label="맞춤 추천 질문"></form>
+  <div id="app" hidden>
+    <a class="ticker" id="ticker" href="#sec-chart" aria-live="off"></a>
 
-    <section id="result" aria-live="polite"></section>
+    <section class="hero" id="hero"></section>
+
+    <section class="sec">
+      <div class="sec-head"><h2 id="circleTitle"></h2><a class="more" href="#sec-more" id="circleAll"></a></div>
+      <div class="hscroll circles" id="circles"></div>
+    </section>
+
+    <div class="gap"></div>
+
+    <section class="sec" id="sec-quiz">
+      <div class="sec-head"><h2 id="quizTitle"></h2></div>
+      <form id="quiz" class="quiz" aria-label="맞춤 추천 질문"></form>
+      <div id="result" aria-live="polite"></div>
+    </section>
 
     <div class="ad" data-slot="mid"></div>
 
-    <section class="card">
-      <h2 id="tableTitle"></h2>
+    <div id="carousels"></div>
+
+    <div class="gap"></div>
+
+    <section class="sec" id="sec-chart">
+      <div class="sec-head"><h2 id="chartTitle"></h2></div>
+      <p class="sub" id="chartSub"></p>
+      <ol class="chart" id="chart"></ol>
+    </section>
+
+    <div class="gap"></div>
+
+    <section class="sec" id="sec-after"></section>
+
+    <div class="gap"></div>
+
+    <section class="sec" id="sec-guide"></section>
+
+    <div class="gap"></div>
+
+    <section class="sec" id="sec-more">
+      <div class="sec-head"><h2 id="moreTitle"></h2></div>
       <label class="chk"><input type="checkbox" id="only5g"> <span id="only5gLabel"></span></label>
       <div class="tbl-wrap"><table id="tbl"></table></div>
     </section>
 
-    <section class="card" id="after"></section>
-    <section class="card" id="trust"></section>
+    <section class="sec" id="trust"></section>
 
     <div class="ad" data-slot="bottom"></div>
-  </section>
+  </div>
 
   <footer class="muted small" id="disclaimer"></footer>
-</main>
+</div>
+
+<nav class="tabbar" id="tabbar" aria-label="섹션 이동" hidden></nav>
+
 <script src="strings.ko.js"></script>
 <script src="assets/calc.js"></script>
 <script src="assets/app.js"></script>

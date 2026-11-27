@@ -64,5 +64,39 @@ window.STR = {
   excluded: '계산 제외',
   review: '검수 필요',
   disclaimer: '이 페이지는 공식 이벤트 안내를 정리한 것이며 통신사와 무관해요. 실제 혜택은 공식 페이지의 조건을 꼭 확인하세요.',
-  ad: '광고 영역'
+  ad: '광고 영역',
+
+  /* 홈 구성(카드고릴라식 멀티 섹션) */
+  brand: '핫링크 알뜰',
+  tabs: [
+    { id: 'sec-home', t: '홈', i: '🏠' },
+    { id: 'sec-quiz', t: '추천', i: '🎯' },
+    { id: 'sec-chart', t: '차트', i: '📊' },
+    { id: 'sec-after', t: '일정', i: '📅' },
+    { id: 'sec-guide', t: '가이드', i: '✅' }
+  ],
+  tickerLabel: '실시간 이득 순위',
+  heroKicker: function (ev, d) { return ev.event_code + ' · ' + (d === 0 ? '오늘 마감' : 'D-' + d); },
+  heroTitle: function (hold, man) { return hold + '개월간 최대 ' + man + ' 이득'; },
+  heroSub: function (ev) { return ev.carrier + ' 다이렉트몰 셀프개통 · 사은품을 현금으로 환산했어요'; },
+  heroCta: '내게 맞는 요금제 찾기',
+  circleTitle: function (man) { return '🏆 최대 ' + man + ' 받기'; },
+  circleAll: '전체보기',
+  circleGet: function (man) { return '최대 ' + man + ' 받기'; },
+  quizTitle: '🎯 1분 맞춤 추천',
+  carousels: [
+    { id: 'net', t: '💰 순이득 TOP 요금제', sub: '사은품에서 요금을 뺀 실제 이득순' },
+    { id: 'cheap', t: '🪙 월요금 1만원 이하', sub: '고정비 부담이 작은 요금제' },
+    { id: 'call', t: '📞 통화 맘껏 포함', sub: '통화 걱정 없이 쓰는 요금제' }
+  ],
+  chartTitle: '📊 이득 차트',
+  chartSub: '유지 기간에 따라 순위가 바뀌어요',
+  guideTitle: '✅ 가입 전 체크리스트',
+  guideSub: '하나라도 놓치면 혜택이 줄어요',
+  moreTitle: '📋 전체 요금제 표',
+  trustShort: '출처·계산 기준',
+  won10k: function (n) {
+    var v = Math.round(n / 1000) / 10;
+    return (v % 1 === 0 ? v.toFixed(0) : v.toFixed(1)) + '만원';
+  }
 };
