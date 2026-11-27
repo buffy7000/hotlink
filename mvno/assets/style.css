@@ -43,7 +43,32 @@ a { color:inherit; }
 /* 요금제 카드 (모요식: 요금제 먼저, 사은품은 아래) */
 .plist { display:grid; gap:12px; }
 .plist.collapsed .more-item { display:none; }
-.plan { border:1px solid var(--line); border-radius:16px; padding:16px; background:#fff; }
+.plan { display:block; position:relative; color:inherit; text-decoration:none; border:1px solid var(--line); border-radius:16px; padding:16px; background:#fff; transition:transform .08s, box-shadow .15s; }
+.plan::after { content:"›"; position:absolute; top:12px; right:14px; font-size:22px; line-height:1; color:#c4c8cf; }
+.plan:hover { box-shadow:0 4px 14px rgba(0,0,0,.07); }
+.plan:active { transform:scale(.985); }
+.plan:focus-visible { outline:3px solid #93c5fd; outline-offset:2px; }
+/* 모요식 카드 */
+.c-top { display:flex; align-items:center; gap:6px; padding-right:18px; }
+.c-top .rk { background:var(--ink); color:#fff; font-weight:900; font-size:12px; border-radius:6px; padding:1px 7px; }
+.c-carrier { font-size:13px; font-weight:700; color:#4b5563; }
+.c-top .t-unl, .c-top .t-warn { font-size:11px; font-weight:700; border-radius:6px; padding:2px 7px; }
+.c-top .t-unl { background:#ede9fe; color:#5b21b6; } .c-top .t-warn { background:#fef3c7; color:var(--warn); }
+.c-name { font-size:13px; color:var(--muted); margin:8px 0 2px; }
+.sep { display:inline-block; width:1px; height:.85em; background:#d1d5db; margin:0 7px; vertical-align:-1px; }
+.c-line { font-size:17.5px; font-weight:800; letter-spacing:-.4px; line-height:1.45; }
+.c-line b { white-space:nowrap; }
+.c-price { font-size:24px; font-weight:900; color:var(--ink); letter-spacing:-.5px; margin-top:10px; }
+.c-foot { margin:14px -16px -16px; padding:12px 16px; border-top:1px solid var(--line); font-size:13px; color:#4b5563; }
+.c-foot b { display:block; font-size:14.5px; color:#c2410c; margin-bottom:2px; }
+
+/* 가격 + 사은품 배지 */
+.price { display:flex; margin:12px 0 2px; }
+.price .p-fee { margin:0; text-align:right; line-height:1.15; }
+.g-badge { display:inline-block; background:#ffedd5; color:#c2410c; font-size:13px; font-weight:800; border-radius:8px; padding:3px 9px; white-space:nowrap; }
+.price.a1, .price.a3 { flex-direction:column; align-items:flex-end; gap:4px; }
+.price.a2 { justify-content:flex-end; align-items:center; gap:8px; }
+.variant-label { display:inline-block; font-size:11px; font-weight:800; color:#7c3aed; border:1px dashed #a78bfa; border-radius:6px; padding:1px 8px; margin-bottom:6px; }
 .plan.hl { border:2px solid var(--brand); }
 .p-tags { display:flex; flex-wrap:wrap; gap:5px; align-items:center; }
 .p-tags span { font-size:11.5px; color:var(--muted); background:var(--bg); border-radius:6px; padding:2px 7px; }

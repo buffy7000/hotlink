@@ -39,23 +39,28 @@
   function planCard(r, pos, opt) {
     opt = opt || {};
     var p = r.plan;
-    var data = esc(p.data_gb + 'GB') + (p.after_speed ? ' <em>+ ' + esc(S.dataAfter(p.after_speed)) + '</em>' : '');
-    var voice = esc(p.voice) + (p.voice_extra ? ' <small>(+' + esc(p.voice_extra) + ')</small>' : '');
-    return '<article class="plan' + (opt.highlight ? ' hl' : '') + '">' +
-      '<div class="p-tags">' + (opt.rank ? '<span class="rk">' + opt.rank + '</span>' : '') +
-        '<span>' + esc(ev.carrier) + '</span><span>' + esc(ev.network) + '</span><span>' + (p.is_5g ? '5G' : 'LTE') + '</span>' +
+    var sep = '<i class="sep"></i>';
+    var dataTxt = p.data_gb + 'GB' + (p.after_speed ? ' + ' + p.after_speed : '');
+    var giftDetail = S.giftPoint(S.won10k(p.monthly_point), p.months) +
+      (p.usim ? ' · ' + S.giftUsim(S.won10k(p.usim)) : '') +
+      (p.extra ? ' · ' + S.excluded + ': ' + p.extra : '');
+
+    return '<a class="plan' + (opt.highlight ? ' hl' : '') + '" rel="noopener" href="' + esc(ctaUrl(p, pos)) + '">' +
+      // 1열: 통신사 · 망 · 5G/LTE
+      '<div class="c-top">' + (opt.rank ? '<span class="rk">' + opt.rank + '</span>' : '') +
+        '<span class="c-carrier">' + [ev.carrier, ev.network, p.is_5g ? '5G' : 'LTE'].map(esc).join(sep) + '</span>' +
         (isUnlim(p) ? '<span class="t-unl">무제한</span>' : '') +
         (p.flag ? '<span class="t-warn">' + esc(S.review) + '</span>' : '') + '</div>' +
-      '<h3 class="p-name">' + esc(p.name) + '</h3>' +
-      '<ul class="p-spec"><li><b>데이터</b>' + data + '</li><li><b>' + esc(S.voice) + '</b>' + voice +
-        '</li><li><b>' + esc(S.sms) + '</b>' + esc(p.sms) + '</li></ul>' +
-      (p.data_note ? '<p class="p-note">' + esc(p.data_note) + '</p>' : '') +
-      '<div class="p-fee"><span>' + esc(S.perMonth) + '</span> ' + p.fee.toLocaleString('ko-KR') + '<span>원</span></div>' +
-      '<div class="p-gift"><div class="g-head">' + esc(S.giftHead(S.won10k(r.giftTotal))) + '</div></div>' +
-      (p.extra ? '<p class="p-note">' + esc(S.excluded) + ': ' + esc(p.extra) + '</p>' : '') +
-      (p.flag ? '<p class="p-note warn">' + esc(p.flag) + '</p>' : '') +
-      '<a class="btn" rel="noopener" href="' + esc(ctaUrl(p, pos)) + '">' + esc(S.cta) + '</a>' +
-      '</article>';
+      // 2열: 요금제명
+      '<div class="c-name">' + esc(p.name) + '</div>' +
+      // 3열: 데이터 + 통화 + 문자
+      '<div class="c-line">' + [dataTxt, S.voice + ' ' + p.voice, S.sms + ' ' + p.sms]
+        .map(function (t) { return '<b>' + esc(t) + '</b>'; }).join(sep) + '</div>' +
+      // 4열: 월 요금
+      '<div class="c-price">' + esc(S.perMonth) + ' ' + p.fee.toLocaleString('ko-KR') + '원</div>' +
+      // 5열 구분선 + 6열 사은품 소개
+      '<div class="c-foot"><b>🎁 ' + esc(S.giftHead(S.won10k(r.giftTotal))) + '</b><span>' + esc(giftDetail) + '</span></div>' +
+      '</a>';
   }
 
   /* ---------- 히어로 2장 + 두 축 바로가기 ---------- */

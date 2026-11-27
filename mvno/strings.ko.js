@@ -31,6 +31,7 @@ window.STR = {
   voice: '통화',
   sms: '문자',
   giftHead: function (man) { return '사은품 최대 ' + man; },
+  giftBadge: function (man) { return '사은품 ' + man; },
   giftPoint: function (m, n) { return 'M마켓포인트 ' + m + ' × ' + n + '개월'; },
   giftUsim: function (m) { return '유심 ' + m; },
   netLine: function (hold, net) { return hold + '개월 유지 시 실제 이득 ' + (net >= 0 ? '+' : '') + net.toLocaleString('ko-KR') + '원'; },
