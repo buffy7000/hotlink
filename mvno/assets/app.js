@@ -54,7 +54,7 @@
       // 2열: 요금제명
       '<div class="c-name">' + esc(p.name) + '</div>' +
       // 3열: 데이터 + 통화 + 문자
-      '<div class="c-line">' + [dataTxt, S.voice + ' ' + p.voice, S.sms + ' ' + p.sms]
+      '<div class="c-line">' + [dataTxt, S.voice + ' ' + S.showAmount(p.voice), S.sms + ' ' + S.showAmount(p.sms)]
         .map(function (t) { return '<b>' + esc(t) + '</b>'; }).join(sep) + '</div>' +
       // 4열: 월 요금
       '<div class="c-price">' + esc(S.perMonth) + ' ' + p.fee.toLocaleString('ko-KR') + '원</div>' +
