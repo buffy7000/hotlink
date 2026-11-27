@@ -20,7 +20,7 @@ window.STR = {
   cheapTitle: '💸 1만원 이하 가성비',
   cheapSub: '월요금이 1만원 이하인 요금제, 싼 순',
   unlimTitle: '♾️ 데이터 무제한',
-  unlimSub: '기본 데이터를 다 써도 속도 제한으로 계속 쓸 수 있어요',
+  unlimSub: '기본 데이터를 다 써도 1Mbps 이상 속도로 계속 쓸 수 있어요',
   emptyAxis: '이번 회차에는 해당하는 요금제가 없어요.',
   showAll: function (n) { return '전체 ' + n + '개 보기'; },
   showLess: '접기',

@@ -2,6 +2,7 @@
   var S = window.STR, C = window.MvnoCalc;
   var BUCKETS = { xs: [0, 3], m: [5, 15], l: [20, 30] };
   var CHEAP_MAX = 10000;
+  var UNLIM_MIN_KBPS = 1000; // 소진 후 1Mbps 이상만 '무제한'으로 본다 (400Kbps는 메신저 수준)
 
   function $(id) { return document.getElementById(id); }
   function esc(v) {
@@ -27,6 +28,7 @@
     var m = /([\d.]+)\s*(M|K)bps/i.exec(s || '');
     return m ? Number(m[1]) * (m[2].toUpperCase() === 'M' ? 1000 : 1) : 0;
   }
+  function isUnlim(p) { return kbps(p.after_speed) >= UNLIM_MIN_KBPS; }
 
   var state = { data: 'm', voice: 'mid', keep: 'all', only5g: false };
   var ev, today;
@@ -44,7 +46,7 @@
     return '<article class="plan' + (opt.highlight ? ' hl' : '') + '">' +
       '<div class="p-tags">' + (opt.rank ? '<span class="rk">' + opt.rank + '</span>' : '') +
         '<span>' + esc(ev.carrier) + '</span><span>' + esc(ev.network) + '</span><span>' + (p.is_5g ? '5G' : 'LTE') + '</span>' +
-        (p.is_unlimited ? '<span class="t-unl">무제한</span>' : '') +
+        (isUnlim(p) ? '<span class="t-unl">무제한</span>' : '') +
         (p.flag ? '<span class="t-warn">' + esc(S.review) + '</span>' : '') + '</div>' +
       '<h3 class="p-name">' + esc(p.name) + '</h3>' +
       '<ul class="p-spec"><li><b>데이터</b>' + data + '</li><li><b>' + esc(S.voice) + '</b>' + voice +
@@ -87,7 +89,7 @@
       .sort(function (a, b) { return a.plan.fee - b.plan.fee || b.net - a.net; });
   }
   function unlimList(all) {
-    return all.filter(function (r) { return r.plan.is_unlimited; })
+    return all.filter(function (r) { return isUnlim(r.plan); })
       .sort(function (a, b) { return kbps(b.plan.after_speed) - kbps(a.plan.after_speed) || a.plan.fee - b.plan.fee; });
   }
 
@@ -138,7 +140,7 @@
     }
     var inB;
     if (state.data === 'xl') {
-      inB = list.filter(function (r) { return r.plan.is_unlimited; });
+      inB = list.filter(function (r) { return isUnlim(r.plan); });
       if (!inB.length) {
         notes.push(S.noUnlimited);
         var max = Math.max.apply(null, list.map(function (r) { return r.plan.data_gb; }));
