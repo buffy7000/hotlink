@@ -41,8 +41,6 @@
     var p = r.plan;
     var data = esc(p.data_gb + 'GB') + (p.after_speed ? ' <em>+ ' + esc(S.dataAfter(p.after_speed)) + '</em>' : '');
     var voice = esc(p.voice) + (p.voice_extra ? ' <small>(+' + esc(p.voice_extra) + ')</small>' : '');
-    var gifts = [S.giftPoint(S.won10k(p.monthly_point), p.months)];
-    if (p.usim) gifts.push(S.giftUsim(S.won10k(p.usim)));
     return '<article class="plan' + (opt.highlight ? ' hl' : '') + '">' +
       '<div class="p-tags">' + (opt.rank ? '<span class="rk">' + opt.rank + '</span>' : '') +
         '<span>' + esc(ev.carrier) + '</span><span>' + esc(ev.network) + '</span><span>' + (p.is_5g ? '5G' : 'LTE') + '</span>' +
@@ -53,11 +51,7 @@
         '</li><li><b>' + esc(S.sms) + '</b>' + esc(p.sms) + '</li></ul>' +
       (p.data_note ? '<p class="p-note">' + esc(p.data_note) + '</p>' : '') +
       '<div class="p-fee"><span>' + esc(S.perMonth) + '</span> ' + p.fee.toLocaleString('ko-KR') + '<span>원</span></div>' +
-      '<div class="p-gift"><div class="g-head">' + esc(S.giftHead(S.won10k(r.giftTotal))) +
-        '<span class="dd">' + esc(S.daysLeft(C.daysLeft(ev, today))) + '</span></div>' +
-        '<div class="g-items">' + gifts.map(esc).join(' · ') + '</div>' +
-        '<div class="g-net">' + esc(S.netLine(r.hold, r.net)) + '</div>' +
-        '<div class="g-eff">' + esc(S.effLine(r.effectiveMonthly)) + '</div></div>' +
+      '<div class="p-gift"><div class="g-head">' + esc(S.giftHead(S.won10k(r.giftTotal))) + '</div></div>' +
       (p.extra ? '<p class="p-note">' + esc(S.excluded) + ': ' + esc(p.extra) + '</p>' : '') +
       (p.flag ? '<p class="p-note warn">' + esc(p.flag) + '</p>' : '') +
       '<a class="btn" rel="noopener" href="' + esc(ctaUrl(p, pos)) + '">' + esc(S.cta) + '</a>' +
@@ -245,7 +239,6 @@
       return;
     }
     ev = live[0];
-    $('checked').textContent = S.checkedAt(ev.collected_at);
     $('moreTitle').textContent = S.moreTitle;
     $('only5gLabel').textContent = S.fiveGOnly;
     $('app').hidden = false;

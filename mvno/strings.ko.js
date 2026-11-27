@@ -30,14 +30,14 @@ window.STR = {
   dataAfter: function (sp) { return '소진 후 최대 ' + sp; },
   voice: '통화',
   sms: '문자',
-  giftHead: function (man) { return '🎁 사은품 최대 ' + man; },
+  giftHead: function (man) { return '사은품 최대 ' + man; },
   giftPoint: function (m, n) { return 'M마켓포인트 ' + m + ' × ' + n + '개월'; },
   giftUsim: function (m) { return '유심 ' + m; },
   netLine: function (hold, net) { return hold + '개월 유지 시 실제 이득 ' + (net >= 0 ? '+' : '') + net.toLocaleString('ko-KR') + '원'; },
   effLine: function (v) {
     return v < 0 ? '요금 빼고도 매달 ' + Math.abs(v).toLocaleString('ko-KR') + '원 남아요' : '사은품 반영 시 월 ' + v.toLocaleString('ko-KR') + '원';
   },
-  cta: '가입하러 가기',
+  cta: '자세히 보기',
   excluded: '계산 제외',
   review: '검수 필요',
   daysLeft: function (d) { return d === 0 ? '오늘 마감' : 'D-' + d; },
